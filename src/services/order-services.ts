@@ -1,4 +1,5 @@
 import { CreateOrderDTO, OrderResponseDTO } from "../dtos/order.schema";
+import { BadRequestError, NotFoundError } from "../errors/app-error";
 import { OrderRepository } from "../repositories/order-repository";
 
 export class OrderService {
@@ -8,17 +9,19 @@ export class OrderService {
     this.orderRepository = new OrderRepository();
   }
 
-  /**
-   * Cria um novo pedido
-   *
-   * Validações básicas já foram feitas pelo Zod middleware
-   * Aqui ficam apenas regras de negócio mais complexas
-   */
   async createOrder(data: CreateOrderDTO): Promise<OrderResponseDTO> {
+    // Validações de negócio (exemplo: verificar se produto existe)
+    // Por enquanto, apenas calculamos o total
+
     const totalAmount = data.items.reduce(
       (sum, item) => sum + item.quantity * item.unitPrice,
       0,
     );
+
+    // Validação de negócio: total mínimo
+    if (totalAmount < 1) {
+      throw new BadRequestError("Order total must be at least R$ 1.00");
+    }
 
     const order = await this.orderRepository.create(data, totalAmount);
 
@@ -38,11 +41,11 @@ export class OrderService {
     };
   }
 
-  async getOrderById(id: string): Promise<OrderResponseDTO | null> {
+  async getOrderById(id: string): Promise<OrderResponseDTO> {
     const order = await this.orderRepository.findById(id);
 
     if (!order) {
-      return null;
+      throw new NotFoundError("Order");
     }
 
     return {

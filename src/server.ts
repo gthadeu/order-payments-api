@@ -5,6 +5,10 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import express from "express";
 import pg from "pg";
 import { PrismaClient } from "../generated/prisma/client";
+import {
+  errorHandler,
+  notFoundHandler,
+} from "./middlewares/error-handler.middleware";
 import orderRoutes from "./routes/order-routes";
 
 const app = express();
@@ -39,6 +43,12 @@ app.get("/health", async (req, res) => {
 
 // Rotas
 app.use("/api", orderRoutes);
+
+// notFoundHandler (404) - captura rotas não encontradas
+app.use(notFoundHandler);
+
+// errorHandler (500, 400, etc) - captura todos os erros
+app.use(errorHandler);
 
 process.on("SIGINT", async () => {
   await prisma.$disconnect();
