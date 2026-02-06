@@ -16,7 +16,9 @@
     "@prisma/client": "^7.3.0",
     "dotenv": "^17.2.4",
     "express": "^5.2.1",
-    "pg": "^8.18.0"
+    "pg": "^8.18.0",
+    "zod": "^4.3.6",
+    "zod-validation-error": "^5.0.0"
   },
   "devDependencies": {
     "@types/dotenv": "^6.1.1",

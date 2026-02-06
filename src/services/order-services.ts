@@ -1,4 +1,4 @@
-import { CreateOrderDTO, OrderResponseDTO } from "../dtos/order-dto";
+import { CreateOrderDTO, OrderResponseDTO } from "../dtos/order.schema";
 import { OrderRepository } from "../repositories/order-repository";
 
 export class OrderService {
@@ -10,25 +10,11 @@ export class OrderService {
 
   /**
    * Cria um novo pedido
-   * Regras de negócio:
-   * - Validar que items não está vazio
-   * - Calcular total automaticamente
-   * - Validar valores positivos
+   *
+   * Validações básicas já foram feitas pelo Zod middleware
+   * Aqui ficam apenas regras de negócio mais complexas
    */
   async createOrder(data: CreateOrderDTO): Promise<OrderResponseDTO> {
-    if (!data.items || data.items.length === 0) {
-      throw new Error("Order must have at least one item");
-    }
-
-    for (const item of data.items) {
-      if (item.quantity <= 0) {
-        throw new Error(`Invalid quantity for ${item.productName}`);
-      }
-      if (item.unitPrice <= 0) {
-        throw new Error(`Invalid price for ${item.productName}`);
-      }
-    }
-
     const totalAmount = data.items.reduce(
       (sum, item) => sum + item.quantity * item.unitPrice,
       0,
@@ -52,9 +38,6 @@ export class OrderService {
     };
   }
 
-  /**
-   * Busca pedido por ID
-   */
   async getOrderById(id: string): Promise<OrderResponseDTO | null> {
     const order = await this.orderRepository.findById(id);
 
@@ -78,9 +61,6 @@ export class OrderService {
     };
   }
 
-  /**
-   * Lista pedidos de um usuário
-   */
   async getOrdersByUserId(userId: string): Promise<OrderResponseDTO[]> {
     const orders = await this.orderRepository.findByUserId(userId);
 
