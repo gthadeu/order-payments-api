@@ -30,7 +30,7 @@ export class OrderController {
    * Busca pedido por ID
    */
   getOrderById = async (
-    req: Request,
+    req: Request<{ id: string }>,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -48,7 +48,7 @@ export class OrderController {
    * Lista pedidos de um usuário
    */
   getOrdersByUserId = async (
-    req: Request,
+    req: Request<{ userId: string }>,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {

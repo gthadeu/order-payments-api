@@ -13,7 +13,7 @@ export class PaymentController {
    * Processa pagamento de um pedido
    */
   processPayment = async (
-    req: Request,
+    req: Request<{ orderId: string }>,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {
@@ -38,7 +38,7 @@ export class PaymentController {
    * Busca pagamento por ID
    */
   getPaymentById = async (
-    req: Request,
+    req: Request<{ id: string }>,
     res: Response,
     next: NextFunction,
   ): Promise<void> => {

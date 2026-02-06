@@ -42,6 +42,11 @@ export type CreateOrderDTO = z.infer<typeof CreateOrderSchema>;
 /**
  * Schema de resposta (para documentação)
  */
+
+export const orderIdParamSchema = z.object({
+  id: z.string().min(1, "Order id is required"),
+});
+
 export const OrderItemResponseSchema = z.object({
   id: z.string().uuid(),
   productName: z.string(),

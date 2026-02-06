@@ -1,10 +1,6 @@
-import { PrismaPg } from "@prisma/adapter-pg";
-import { Prisma, PrismaClient } from "../../generated/prisma/client";
+import { Prisma } from "../../generated/prisma/client";
+import { prisma } from "../config/prisma";
 import { ProcessPaymentDTO } from "../dtos/payment.schema";
-
-const connectionString = `${process.env.DATABASE_URL}`;
-const adapter = new PrismaPg({ connectionString });
-const prisma = new PrismaClient({ adapter });
 
 export class PaymentRepository {
   /**

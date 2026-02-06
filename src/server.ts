@@ -1,10 +1,8 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-import { PrismaPg } from "@prisma/adapter-pg";
 import express from "express";
-import pg from "pg";
-import { PrismaClient } from "../generated/prisma/client";
+import { pool, prisma } from "./config/prisma";
 import {
   errorHandler,
   notFoundHandler,
@@ -14,13 +12,6 @@ import paymentRoutes from "./routes/payment.routes";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-});
-
-const adapter = new PrismaPg(pool);
-export const prisma = new PrismaClient({ adapter });
 
 app.use(express.json());
 
