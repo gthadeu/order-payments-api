@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { OrderService } from "../services/order-services";
+import { OrderService } from "../services/order.service";
 
 export class OrderController {
   private orderService: OrderService;

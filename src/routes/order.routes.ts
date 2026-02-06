@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { OrderController } from "../controllers/order-controller";
+import { OrderController } from "../controllers/order.controller";
 import { CreateOrderSchema } from "../dtos/order.schema";
 import { validate } from "../middlewares/validation.middleware";
 

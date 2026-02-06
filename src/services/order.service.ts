@@ -1,6 +1,6 @@
 import { CreateOrderDTO, OrderResponseDTO } from "../dtos/order.schema";
 import { BadRequestError, NotFoundError } from "../errors/app-error";
-import { OrderRepository } from "../repositories/order-repository";
+import { OrderRepository } from "../repositories/order.repository";
 
 export class OrderService {
   private orderRepository: OrderRepository;

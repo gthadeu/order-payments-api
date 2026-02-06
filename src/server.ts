@@ -9,7 +9,8 @@ import {
   errorHandler,
   notFoundHandler,
 } from "./middlewares/error-handler.middleware";
-import orderRoutes from "./routes/order-routes";
+import orderRoutes from "./routes/order.routes";
+import paymentRoutes from "./routes/payment.routes";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,6 +44,7 @@ app.get("/health", async (req, res) => {
 
 // Rotas
 app.use("/api", orderRoutes);
+app.use("/api", paymentRoutes);
 
 // notFoundHandler (404) - captura rotas não encontradas
 app.use(notFoundHandler);
